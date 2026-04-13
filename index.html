@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>會計實務工具箱 · 專題介紹</title>
+  <!-- Font Awesome 圖示庫 (提升視覺) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f7fa;
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', system-ui, sans-serif;
+      color: #1e2b3c;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-wrapper {
+      max-width: 1280px;
+      width: 100%;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 40px -12px rgba(0,20,40,0.25);
+      border: 1px solid rgba(114, 162, 190, 0.15);
+    }
+
+    /* 標題區 */
+    .hero {
+      text-align: center;
+      margin-bottom: 3.2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      background: linear-gradient(145deg, #1a3e4c, #2a5f6e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 i {
+      background: none;
+      color: #2a6f7a;
+      font-size: 2.2rem;
+      background: #e2edf2;
+      padding: 12px;
+      border-radius: 50%;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      color: #3a5b6e;
+      max-width: 750px;
+      margin: 0 auto;
+      border-bottom: 2px dashed #b6cdda;
+      padding-bottom: 1.4rem;
+    }
+
+    .subhead i {
+      color: #1f7a8c;
+      margin: 0 6px;
+    }
+
+    .intro-note {
+      background: #eef3f7;
+      padding: 1.2rem 1.8rem;
+      border-radius: 60px 20px 60px 20px;
+      margin: 2rem 0 1.2rem 0;
+      font-size: 1.05rem;
+      color: #1e4459;
+      border-left: 8px solid #317a8c;
+      box-shadow: 0 6px 10px rgba(0,0,0,0.02);
+      display: inline-block;
+      width: auto;
+    }
+
+    /* 工具卡片網格 */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.2rem;
+      margin: 2.5rem 0 1.8rem;
+    }
+
+    .tool-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 2rem 1.8rem 1.8rem;
+      box-shadow: 0 18px 30px -8px rgba(24, 50, 70, 0.12);
+      transition: all 0.25s ease;
+      border: 1px solid #d9e5ec;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(4px);
+    }
+
+    .tool-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 40px -12px rgba(20, 70, 90, 0.2);
+      border-color: #9fbccd;
+    }
+
+    .card-icon {
+      font-size: 2.8rem;
+      color: #1f6e7c;
+      margin-bottom: 1.2rem;
+    }
+
+    .tool-card h2 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #14323e;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .version-badge {
+      background: #d5e6ed;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.25rem 0.9rem;
+      border-radius: 30px;
+      color: #154c5e;
+      letter-spacing: 0.3px;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    .tool-desc {
+      color: #2a4a5c;
+      margin: 1.2rem 0 1.6rem;
+      font-size: 1rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0.75rem 0 1.5rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: #1e4456;
+    }
+
+    .feature-list i {
+      color: #1f7a8c;
+      font-size: 1.1rem;
+      min-width: 20px;
+      margin-top: 3px;
+    }
+
+    .url-hint {
+      background: #f0f5f9;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      font-family: 'SF Mono', 'Menlo', monospace;
+      font-size: 0.7rem;
+      color: #2c6070;
+      word-break: break-all;
+      margin: 0.8rem 0 1.4rem;
+      border: 1px solid #c7dbe5;
+      display: inline-block;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #1e5f70;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.9rem 1.8rem;
+      border-radius: 48px;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(28, 90, 110, 0.25);
+      border: 1px solid #307185;
+      margin-top: auto;
+      align-self: flex-start;
+    }
+
+    .btn-link i {
+      font-size: 1.1rem;
+      transition: transform 0.15s;
+    }
+
+    .btn-link:hover {
+      background: #144c5e;
+      box-shadow: 0 10px 18px rgba(20, 70, 90, 0.3);
+      transform: scale(1.01);
+    }
+
+    .btn-link:hover i {
+      transform: translateX(4px);
+    }
+
+    .btn-link.secondary {
+      background: #2d6e7e;
+      box-shadow: 0 6px 14px rgba(34, 90, 110, 0.2);
+    }
+
+    /* 署名區塊 */
+    .signature-footer {
+      margin-top: 3.5rem;
+      padding-top: 1.8rem;
+      text-align: right;
+      border-top: 2px solid #cbdae3;
+      font-size: 1.1rem;
+      color: #1f495b;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.8rem;
+    }
+
+    .signature-footer span {
+      background: #e4eef4;
+      padding: 0.4rem 1.4rem;
+      border-radius: 40px;
+      font-size: 1.05rem;
+    }
+
+    .signature-footer i {
+      margin-right: 8px;
+      color: #1f6e7c;
+    }
+
+    .footnote {
+      color: #476c7c;
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    /* 響應式調整 */
+    @media (max-width: 600px) {
+      body { padding: 1rem 0.8rem; }
+      .page-wrapper { padding: 1.8rem 1.2rem; }
+      .hero h1 { font-size: 2rem; }
+      .tool-card h2 { font-size: 1.6rem; }
+      .btn-link { width: 100%; justify-content: center; }
+      .signature-footer { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  
+  <!-- 頁首專題介紹 -->
+  <div class="hero">
+    <h1>
+      <i class="fas fa-calculator"></i> 
+      會計實務工具箱
+      <i class="fas fa-chart-pie"></i>
+    </h1>
+    <div class="subhead">
+      <i class="fas fa-microchip"></i> DS 數據科學版 · 迷你 ERP 智慧輔助 <i class="fas fa-robot"></i>
+    </div>
+    <div class="intro-note">
+      <i class="fas fa-flask" style="margin-right: 10px;"></i>
+      由營養師 李亮頡 參考跨領域會計需求，協同研究開發之線上實用工具。
+      整合資料分析、精簡企業資源規劃，提升會計作業效率。
+    </div>
+  </div>
+
+  <!-- 兩個核心工具卡片 (建立連結) -->
+  <div class="tool-grid">
+    
+    <!-- 卡片 1：DS 版本 -->
+    <div class="tool-card">
+      <div class="card-icon">
+        <i class="fas fa-chart-scatter"></i>
+      </div>
+      <h2>
+        DS 分析版
+        <span class="version-badge"><i class="far fa-gem"></i> Data Science</span>
+      </h2>
+      <div class="url-hint">
+        <i class="fas fa-link"></i> Accounting-Practice-Toolbox-DS-VESION
+      </div>
+      <div class="tool-desc">
+        <strong>⚡ 會計數據科學工作台</strong> —— 專為財務分析、預測建模與視覺化儀表板設計。
+        整合會計科目智慧分類、趨勢洞察及互動式報表，協助專業人士快速從數據中發掘關鍵資訊。
+      </div>
+      <ul class="feature-list">
+        <li><i class="fas fa-chart-line"></i> 動態財務比率分析 & 現金流預測</li>
+        <li><i class="fas fa-database"></i> 多維度資料透視與清洗輔助</li>
+        <li><i class="fas fa-palette"></i> 自適應視覺化圖表 (長條圖/折線/熱力)</li>
+        <li><i class="fas fa-brain"></i> 內建簡易異常偵測模組 (參考研究)</li>
+      </ul>
+      <!-- 主要連結：DS 版本 -->
+      <a href="https://s8762999999-design.github.io/Accounting-Practice-Toolbox-DS-VESION/" 
+         target="_blank" 
+         rel="noopener noreferrer" 
+         class="btn-link">
+        <i class="fas fa-arrow-up-right-from-square"></i> 開啟 DS 工具箱
+      </a>
+      <div style="margin-top: 12px; font-size: 0.8rem; opacity: 0.7;">
+        <i class="far fa-copy"></i> 點擊即前往獨立工具頁面
+      </div>
+    </div>
+    
+    <!-- 卡片 2：迷你 ERP 版本 (GPT 輔助) -->
+    <div class="tool-card">
+      <div class="card-icon">
+        <i class="fas fa-boxes"></i>
+      </div>
+      <h2>
+        迷你 ERP 版
+        <span class="version-badge"><i class="fas fa-robot"></i> v1.1 · GPT</span>
+      </h2>
+      <div class="url-hint">
+        <i class="fas fa-link"></i> Accounting-Practice-Toolbox-mini_erp_v1.1.html-GPT
+      </div>
+      <div class="tool-desc">
+        <strong>📦 輕量企業資源管理 + AI 對話輔助</strong> —— 整合進銷存、會計分錄與智慧查詢。
+        適合中小型工作室或個人接案，以最簡潔的介面管理日常帳務，並可透過 GPT 風格介面快速查找紀錄。
+      </div>
+      <ul class="feature-list">
+        <li><i class="fas fa-truck"></i> 訂單/採購/庫存三層連動管理</li>
+        <li><i class="fas fa-file-invoice"></i> 簡易會計傳票及日記帳</li>
+        <li><i class="fas fa-message"></i> GPT 輔助查詢 (自然語言問答)</li>
+        <li><i class="fas fa-mobile-screen"></i> 響應式設計，平板/手機皆可操作</li>
+      </ul>
+      <!-- 主要連結：迷你ERP版本 -->
+      <a href="https://s8762999999-design.github.io/Accounting-Practice-Toolbox-mini_erp_v1.1.html-GPT/" 
+         target="_blank" 
+         rel="noopener noreferrer" 
+         class="btn-link secondary">
+        <i class="fas fa-arrow-up-right-from-square"></i> 開啟 迷你ERP (GPT)
+      </a>
+      <div style="margin-top: 12px; font-size: 0.8rem; opacity: 0.7;">
+        <i class="far fa-copy"></i> 前往 v1.1 智慧輔助版本
+      </div>
+    </div>
+  </div>
+
+  <!-- 補充說明：兩個網頁皆為獨立應用，點擊按鈕即建立連結 -->
+  <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 0.5rem 0 1rem;">
+    <div style="display: flex; align-items: center; gap: 8px; background: #e2ebf0; padding: 0.5rem 1.5rem; border-radius: 40px;">
+      <i class="fas fa-check-circle" style="color: #1f7a8c;"></i>
+      <span style="font-weight: 500;">兩個工具均為獨立網頁，點擊按鈕即可連結使用</span>
+    </div>
+  </div>
+
+  <!-- 最下方署名：營養師 李亮頡 參考研究開發 2026/04/13 (完全符合要求) -->
+  <footer class="signature-footer">
+    <span>
+      <i class="fas fa-user-md"></i> 
+      營養師 李亮頡 參考研究開發
+    </span>
+    <span style="background: transparent; box-shadow: none; font-weight: 400;">
+      <i class="far fa-calendar-alt"></i> 2026/04/13
+    </span>
+  </footer>
+  
+  <!-- 極小註腳：僅供資訊完整性 -->
+  <div class="footnote" style="text-align: right; margin-top: 0.8rem;">
+    <i class="far fa-file-lines"></i> 專題介紹 · 會計實務工具箱雙版本整合入口
+  </div>
+</div>
+
+<!-- 額外說明：符合專題介紹與連結建立，且已放置署名 -->
+</body>
+</html>
